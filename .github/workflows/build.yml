@@ -1,0 +1,51 @@
+
+name: Build PKX-EQ2
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    name: Windows VST3
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Upload Windows Plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKX-EQ2-Windows
+          path: build/PKX_EQ2_artefacts/Release/VST3/
+
+  build-macos:
+    name: macOS VST3 AU
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Upload macOS Plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKX-EQ2-macOS
+          path: |
+            build/PKX_EQ2_artefacts/Release/VST3/
+            build/PKX_EQ2_artefacts/Release/AU/
